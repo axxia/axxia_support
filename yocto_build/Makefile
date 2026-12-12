@@ -37,8 +37,8 @@ INCLUDE_SIMICSFS        ?= true
 INCLUDE_UPDATES         ?= false
 LINUX_VERSION           ?= v6.18
 PARALLEL_MAKE           := "-j $(BB_NUMBER_THREADS)"
-META_AXXIA_REL          ?= pmr_ase_del_10B
-RDK_TOOLS_VERSION       ?= pmr_del10B
+META_AXXIA_REL          ?= pmr_ase_del_11A
+RDK_TOOLS_VERSION       ?= pmr_del11A
 RDK_LTTNG_ENABLE        ?= false
 RDK_MODULES_STATIC      ?= false
 RDK_SRC_PATH            ?= $(TOP)
@@ -443,9 +443,9 @@ ifdef SDK_INSTALL_DIR
 	cd $(BLDDIR)/tmp/deploy/sdk ; \
 	mkdir -p $(SDK_INSTALL_DIR) ; \
 	rm -rf $(SDK_INSTALL_DIR)/* ;\
+	unset LD_LIBRARY_PATH       ; \
 	./$(DISTRO)-glibc-x86_64-$(BB_IMAGE_TYPE_SDK)*toolchain--$(RELEASE_VERSION).sh -y -d $(SDK_INSTALL_DIR) ; \
 	cd $(SDK_INSTALL_DIR)       ; \
-	unset LD_LIBRARY_PATH       ; \
 	source environment-setup*64* ; \
 	./external-modules-setup.sh
 else
